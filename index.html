@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Hug Day Swati🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 2.2em;
+}
+
+.hug {
+  font-size: 4em;
+  margin: 15px 0;
+  animation: pulse 1.5s infinite;
+}
+
+p {
+  color: #444;
+  font-size: 1.05em;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #ff2f55;
+}
+
+.name {
+  margin-top: 18px;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Hug Day 🤍</h1>
+  <div class="hug">🫂</div>
+
+  <p>
+    Even though I can't hug you today,<br>
+    this little page carries all my warmth 💖<br>
+    Here's a virtual hug just for you.
+  </p>
+
+  <button onclick="playSong()">▶ Play Hug Song</button>
+
+  <div class="name">— Your Bestie Battak 💫</div>
+</div>
+
+<audio id="song">
+  <source src="hug.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playSong() {
+  document.getElementById("song").play();
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 400);
+</script>
+
+</body>
+</html>
